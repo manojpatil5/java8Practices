@@ -1,0 +1,22 @@
+📦 Commonly Used Java 8 Functional Interfaces
+Interface	          Method Signature	                      Use Case
+
+Function<T, R>	  R apply(T t)	                Transform one value to another
+BiFunction<T, U, R>	R apply(T t, U u)	         Transform two values into one
+Predicate<T>	boolean test(T t)	             Test a condition (e.g., filtering)
+BiPredicate<T, U>	boolean test(T t, U u)	      Test condition with two inputs
+Consumer<T>	    void accept(T t)	             Perform an action (e.g., printing, logging)
+Supplier<T>	     T get()	                     Supply a value (e.g., factory method)
+
+
+Function<String, Integer> lengthFunc = String::length;
+System.out.println(lengthFunc.apply("Hello")); // 5
+
+Predicate<String> startsWithA = str -> str.startsWith("A");
+System.out.println(startsWithA.test("Apple")); // true
+
+Consumer<String> printer = System.out::println;
+printer.accept("Logging message");
+
+Supplier<Double> random = Math::random;
+System.out.println(random.get());

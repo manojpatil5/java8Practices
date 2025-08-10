@@ -1,0 +1,40 @@
+Predicate<String> isEmpty = String::isEmpty;
+Function<String, Integer> toLength = String::length;
+Supplier<Date> dateSupplier = Date::new;
+Consumer<String> printer = System.out::println;
+
+
+---------------------------------------------------------------
+
+Chain Stream Operations for Complex Logic
+
+List<String> emails = users.stream()
+    .filter(user -> user.isActive())
+    .map(User::getEmail)
+    .sorted()
+    .collect(Collectors.toList());
+
+-------------------------------------------------------------
+
+Use flatMap for Nested Collections
+
+List<String> allCourses = students.stream()
+    .flatMap(student -> student.getCourses().stream())
+    .collect(Collectors.toList());
+
+---------------------------------------------------------------
+
+Group and Count with Collectors
+
+Map<String, Long> countByDept = employees.stream()
+    .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+
+ ------------------------------------------------------------------
+ Use Comparator.comparing for Sorting
+ users.sort(Comparator.comparing(User::getName));
+ for reverse order - users.sort(Comparator.comparing(User::getName).reversed());
+ --------------------------------------------------------------------
+❗ When Not to Use Java 8 Features
+For very simple logic, lambdas/streams may reduce readability.
+parallelStream() can hurt performance if overused or misused.
+Avoid abusing Optional as method parameters or class fields (prefer return types only).

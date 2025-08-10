@@ -1,0 +1,112 @@
+✅ 1. Find the First Non-Repeated Character in a String
+
+String input = "programming";
+
+Character result = input.chars()
+    .mapToObj(c -> (char) c)
+    .collect(Collectors.groupingBy(c -> c, LinkedHashMap::new, Collectors.counting()))
+    .entrySet()
+    .stream()
+    .filter(e -> e.getValue() == 1)
+    .map(Map.Entry::getKey)
+    .findFirst()
+    .orElse(null);
+
+System.out.println(result); // Output: 'p'
+✅ 2. Find Duplicate Elements in a List
+
+List<String> names = Arrays.asList("Java", "Python", "Java", "C");
+
+Set<String> duplicates = names.stream()
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+    .entrySet()
+    .stream()
+    .filter(e -> e.getValue() > 1)
+    .map(Map.Entry::getKey)
+    .collect(Collectors.toSet());
+
+System.out.println(duplicates); // Output: [Java]
+✅ 3. Count Occurrences of Each Character in a String
+
+String input = "banana";
+
+Map<Character, Long> countMap = input.chars()
+    .mapToObj(c -> (char) c)
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+System.out.println(countMap); // Output: {a=3, b=1, n=2}
+✅ 4. Sort List of Strings by Length
+
+List<String> names = Arrays.asList("Java", "SpringBoot", "API");
+
+List<String> sorted = names.stream()
+    .sorted(Comparator.comparingInt(String::length))
+    .collect(Collectors.toList());
+
+System.out.println(sorted); // Output: [API, Java, SpringBoot]
+✅ 5. Find Maximum/Minimum Number in a List
+
+List<Integer> numbers = Arrays.asList(4, 2, 8, 1);
+
+int max = numbers.stream().max(Integer::compareTo).orElse(-1);
+int min = numbers.stream().min(Integer::compareTo).orElse(-1);
+
+System.out.println("Max: " + max + ", Min: " + min);
+✅ 6. Check if a String is Palindrome Using Streams
+
+String word = "madam";
+
+boolean isPalindrome = IntStream.range(0, word.length() / 2)
+    .allMatch(i -> word.charAt(i) == word.charAt(word.length() - i - 1));
+
+System.out.println(isPalindrome); // Output: true
+✅ 7. Sum of All Digits in a String
+
+String input = "a1b2c3";
+
+int sum = input.chars()
+    .filter(Character::isDigit)
+    .map(Character::getNumericValue)
+    .sum();
+
+System.out.println(sum); // Output: 6
+✅ 8. Convert List of Strings to Uppercase
+
+List<String> names = Arrays.asList("java", "python");
+
+List<String> upper = names.stream()
+    .map(String::toUpperCase)
+    .collect(Collectors.toList());
+
+System.out.println(upper); // [JAVA, PYTHON]
+✅ 9. Remove Null or Empty Strings from List
+
+List<String> list = Arrays.asList("Java", "", null, "Spring");
+
+List<String> cleaned = list.stream()
+    .filter(s -> s != null && !s.isEmpty())
+    .collect(Collectors.toList());
+
+System.out.println(cleaned); // [Java, Spring]
+✅ 10. Sort Map by Values
+
+Map<String, Integer> map = Map.of("A", 10, "B", 5, "C", 30);
+
+LinkedHashMap<String, Integer> sorted = map.entrySet().stream()
+    .sorted(Map.Entry.comparingByValue())
+    .collect(Collectors.toMap(
+        Map.Entry::getKey,
+        Map.Entry::getValue,
+        (e1, e2) -> e1,
+        LinkedHashMap::new
+    ));
+
+System.out.println(sorted); // {B=5, A=10, C=30}
+✅ Bonus: Grouping and Counting in a List
+
+List<String> list = Arrays.asList("apple", "banana", "apple");
+
+Map<String, Long> countMap = list.stream()
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+System.out.println(countMap); // {banana=1, apple=2}
